@@ -1,7 +1,7 @@
 module Utils
 
 using Base.Filesystem: joinpath, isfile
-using UrlDownload
+using Downloads
 using ZipFile
 using CSV
 using DataFrames
@@ -11,17 +11,19 @@ export get_single_csv_zip, file_cache
 
 function get_single_csv_zip(url)
     @info "Downloading" url
-    zip_file = urldownload(
-        url;
-        compress = :zip,
-        multifiles = true
-    )
+    buf = IOBuffer()
+    Downloads.download(url, buf)
+    seekstart(buf)
+    zip_file = ZipFile.Reader(buf)
     file = nothing
-    for f in zip_file
-        if f isa CSV.File
-            file = f
+    for f in zip_file.files
+        if endswith(lowercase(f.name), ".csv")
+            file = CSV.File(read(f))
             break
         end
+    end
+    if file === nothing
+        error("No CSV file found in zip archive at $url")
     end
     DataFrame(file)
 end
