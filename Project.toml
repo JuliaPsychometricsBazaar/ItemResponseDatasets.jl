@@ -17,7 +17,7 @@ ZipFile = "a5390f91-8eb1-5f08-bee0-b1d1ffed6cea"
 [compat]
 CSV = "0.10.5"
 DataFrames = "1.4.1"
-JSON = "0.21.3"
+JSON = "1"
 Scratch = "1"
 Test = "1.11.0"
 UrlDownload = "1.0.1"
