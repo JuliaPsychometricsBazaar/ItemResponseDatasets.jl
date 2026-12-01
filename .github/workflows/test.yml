@@ -18,7 +18,8 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - '1.11'
+          - '1.13'
+          - '~1.14.0-0'
         os:
           - ubuntu-latest
         arch:
@@ -39,12 +40,19 @@ jobs:
             ${{ runner.os }}-test-${{ env.cache-name }}-
             ${{ runner.os }}-test-
             ${{ runner.os }}-
-      - uses: julia-actions/julia-downgrade-compat@v1
-        if: ${{ matrix.version == '1.10' }}
+      - uses: julia-actions/julia-downgrade-compat@v2
+        if: ${{ matrix.version == '1.13' }}
+        with:
+          projects: '.,test'
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
+        with:
+          allow_reresolve: ${{ matrix.version != '1.13' }}
+          force_latest_compatible_version: ${{ matrix.version == '1.13' && 'false' || 'auto' }}
       - uses: julia-actions/julia-processcoverage@v1
+        if: ${{ matrix.version == '~1.14.0-0' }}
       - uses: coverallsapp/github-action@v2
+        if: ${{ matrix.version == '~1.14.0-0' }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           file: lcov.info
