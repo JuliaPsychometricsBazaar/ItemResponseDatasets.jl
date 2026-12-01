@@ -26,11 +26,6 @@ jobs:
       - uses: julia-actions/julia-buildpkg@v1
         with:
           project: 'docs'
-      - name: Install GitHubActions.jl in docs env
-        run: |
-          julia --project=docs/ -e '
-            using Pkg;
-            Pkg.add(Pkg.PackageSpec(name="GitHubActions", version="0.1"))'
       - name: Install dependencies
         run: julia --project=docs/ -e '
             using Pkg;
