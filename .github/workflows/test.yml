@@ -42,6 +42,8 @@ jobs:
             ${{ runner.os }}-
       - uses: julia-actions/julia-downgrade-compat@v2
         if: ${{ matrix.version == '1.13' }}
+        with:
+          projects: '.,test'
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
         with:

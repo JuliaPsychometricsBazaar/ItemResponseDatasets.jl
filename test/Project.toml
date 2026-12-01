@@ -1,0 +1,12 @@
+[deps]
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+ItemResponseDatasets = "e47bb625-2913-44fb-8b24-b88572ac4ea9"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[sources]
+ItemResponseDatasets = {path = ".."}
+
+[compat]
+Aqua = "0.8.16"
+Test = "1.11.0"
